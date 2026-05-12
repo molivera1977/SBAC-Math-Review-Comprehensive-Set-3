@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBAC Math Review: Comprehensive Practice - Set 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--blue:#2563eb;--sky:#dbeafe;--green:#16a34a;--green-bg:#dcfce7;--red:#dc2626;--red-bg:#fee2e2;--gray:#64748b;--light:#f8fafc;--border:#e2e8f0;--psbg:#f0f4ff;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--light);color:var(--navy);min-height:100vh;}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.88em;line-height:1.1;margin:0 2px;font-family:'Merriweather',serif;font-weight:700;}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 2px;text-align:center;}
+.frac .den{padding:0 2px;text-align:center;}
+.visual-wrap{background:var(--psbg);border:1px solid #c7d7fb;border-radius:8px;padding:14px 18px;margin:10px 0 14px;display:inline-block;max-width:100%;overflow-x:auto;}
+.tri-wrap{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;}
+.tri-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.tri-label{font-size:.75rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;}
+.add-stack-wrap{padding:10px 24px;}
+.add-stack{font-family:'Merriweather',serif;font-size:1.15rem;font-weight:700;display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.add-line{border-top:2.5px solid #1a2744;width:100%;margin-top:3px;}
+.cover-page{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;}
+.cover-page.hidden{display:none;}
+.cover-stars{font-size:2.2rem;margin-bottom:18px;letter-spacing:10px;}
+.cover-title{font-family:'Merriweather',serif;font-size:2.6rem;font-weight:700;color:white;line-height:1.2;margin-bottom:10px;}
+.cover-sub{font-size:1.15rem;color:#93c5fd;margin-bottom:52px;font-weight:600;letter-spacing:.05em;}
+.cover-btn{background:#2563eb;color:white;border:none;font-family:'Nunito',sans-serif;font-size:1.25rem;font-weight:900;padding:20px 60px;border-radius:14px;cursor:pointer;box-shadow:0 8px 32px rgba(37,99,235,.5);transition:transform .15s,box-shadow .15s;}
+.cover-btn:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(37,99,235,.7);}
+.name-screen{position:fixed;inset:0;z-index:998;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;}
+.name-screen.hidden{display:none;}
+.name-title{font-family:'Merriweather',serif;font-size:1.9rem;font-weight:700;color:white;margin-bottom:10px;}
+.name-sub{color:#93c5fd;font-size:1rem;margin-bottom:32px;}
+.name-input{font-family:'Nunito',sans-serif;font-size:1.2rem;font-weight:700;padding:16px 24px;border-radius:10px;border:2px solid #60a5fa;background:#1e3a6e;color:white;width:360px;max-width:90vw;text-align:center;outline:none;margin-bottom:8px;}
+.name-input::placeholder{color:#475569;}
+.name-input:focus{border-color:#93c5fd;}
+.name-error{color:#f87171;font-size:.88rem;font-weight:700;min-height:22px;margin-bottom:16px;}
+.name-btn{background:#2563eb;color:white;border:none;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:900;padding:15px 50px;border-radius:10px;cursor:pointer;transition:background .2s;}
+.name-btn:hover{background:#1d4ed8;}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.header-inner{max-width:900px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.site-title{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;}
+.site-title span{color:#60a5fa;}
+.score-badge{background:#60a5fa22;border:1px solid #60a5fa55;border-radius:999px;padding:6px 18px;font-size:.9rem;font-weight:700;color:#93c5fd;}
+.tts-bar{background:#1e3a6e;border-bottom:1px solid #2d4f8a;padding:8px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tts-label{color:#93c5fd;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.tts-btn{background:#2563eb;color:white;border:none;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:6px 13px;border-radius:6px;cursor:pointer;transition:background .15s;}
+.tts-btn:hover{background:#1d4ed8;}
+.tts-btn.stop{background:#dc2626;}
+.tts-btn.stop:hover{background:#b91c1c;}
+.tts-status{color:#60a5fa;font-size:.78rem;font-weight:700;font-style:italic;}
+main{max-width:900px;margin:0 auto;padding:20px 20px 60px;}
+.progress-label{font-size:.78rem;font-weight:800;color:var(--gray);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;}
+.progress-bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:24px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:999px;transition:width .5s ease;width:0%;}
+.quiz-page{display:none;}
+.quiz-page.active{display:block;}
+.questions-box{display:flex;flex-direction:column;gap:18px;}
+.question-card{background:white;border:1.5px solid var(--border);border-radius:12px;padding:18px;}
+.q-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.q-num{background:var(--navy);color:white;font-weight:900;font-size:.85rem;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.q-stem{font-size:.9rem;font-weight:700;line-height:1.6;flex:1;}
+.q-read-btn{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:6px;font-size:1rem;width:32px;height:32px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .15s;padding:0;}
+.q-read-btn:hover{background:#bfdbfe;}
+.q-table{width:100%;border-collapse:collapse;margin:10px 0;}
+.q-table th{background:var(--navy);color:white;padding:8px 12px;font-size:.8rem;font-weight:800;text-align:center;}
+.q-table th.row-head{text-align:left;}
+.q-table td{padding:8px 12px;border:1px solid var(--border);font-size:.85rem;text-align:center;}
+.q-table td.row-label{text-align:left;font-weight:600;background:#f8fafc;}
+.q-table tr:nth-child(even) td{background:#f0f4ff;}
+.tbl-choice{background:var(--light);border:1.5px solid var(--border);border-radius:6px;padding:6px 14px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;color:var(--navy);cursor:pointer;width:100%;transition:all .15s;}
+.tbl-choice:hover:not(:disabled){background:var(--sky);border-color:var(--blue);}
+.tbl-choice.correct{background:var(--green-bg);border-color:var(--green);color:#14532d;}
+.tbl-choice.wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;}
+.tbl-choice:disabled{cursor:default;}
+.choices{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.choice-btn{width:100%;text-align:left;background:var(--light);border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:600;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .15s;line-height:1.6;}
+.choice-btn:hover:not(:disabled){background:var(--sky);border-color:var(--blue);}
+.choice-btn .letter{font-weight:900;color:var(--blue);min-width:18px;flex-shrink:0;}
+.choice-btn.correct{background:var(--green-bg);border-color:var(--green);color:#14532d;}
+.choice-btn.correct .letter{color:var(--green);}
+.choice-btn.wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;}
+.choice-btn.wrong .letter{color:var(--red);}
+.choice-btn:disabled{cursor:default;}
+.multi-select-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:8px;}
+.ms-btn{width:100%;text-align:left;background:var(--light);border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:600;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .15s;}
+.ms-btn:hover:not(:disabled){background:var(--sky);border-color:var(--blue);}
+.ms-btn.selected{background:#dbeafe;border-color:#2563eb;}
+.ms-btn.correct{background:var(--green-bg);border-color:var(--green);color:#14532d;}
+.ms-btn.wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;}
+.ms-btn.missed{background:#fef9c3;border-color:#ca8a04;color:#713f12;}
+.ms-btn:disabled{cursor:default;}
+.ms-checkbox{width:16px;height:16px;border:2px solid var(--border);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;}
+.ms-submit-btn{background:var(--blue);color:white;border:none;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;padding:9px 20px;border-radius:8px;cursor:pointer;margin-top:4px;}
+.ms-submit-btn:hover{background:#1d4ed8;}
+.ms-submit-btn:disabled{background:#94a3b8;cursor:default;}
+.feedback{margin-top:10px;font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:8px;display:none;}
+.feedback.show{display:block;}
+.feedback.correct{background:var(--green-bg);color:var(--green);}
+.feedback.wrong{background:var(--red-bg);color:var(--red);}
+.finish-btn{display:block;width:100%;margin-top:24px;background:#16a34a;color:white;border:none;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;padding:16px;border-radius:10px;cursor:pointer;letter-spacing:.02em;transition:background .2s;}
+.finish-btn:hover{background:#15803d;}
+.final-results{display:none;padding:32px 0 60px;}
+.final-results.show{display:block;}
+.final-hero{text-align:center;background:white;border:1.5px solid var(--border);border-radius:16px;padding:28px 24px 22px;margin-bottom:24px;}
+.final-name{font-size:1.05rem;color:var(--gray);margin-bottom:8px;font-weight:700;}
+.final-overall-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:2px;}
+.final-big{font-size:4.5rem;font-weight:900;color:var(--navy);line-height:1.05;}
+.final-pct{font-size:1.5rem;font-weight:800;color:var(--blue);margin-bottom:4px;}
+.final-count{font-size:.95rem;color:var(--gray);margin-bottom:12px;}
+.final-msg{font-size:1.15rem;font-weight:700;margin-bottom:6px;}
+.submit-status{font-size:.88rem;font-weight:700;color:var(--green);min-height:20px;}
+.section-scores-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--gray);margin-bottom:10px;}
+.section-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:28px;}
+.sec-card{background:white;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;}
+.sec-card-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;}
+.sec-card-name{font-size:.82rem;font-weight:800;color:var(--navy);}
+.sec-card-score{font-size:1.3rem;font-weight:900;color:var(--navy);}
+.sec-card-pct{font-size:.82rem;font-weight:700;color:var(--gray);margin-bottom:7px;}
+.sec-bar{height:9px;background:var(--border);border-radius:999px;overflow:hidden;}
+.sec-bar-fill{height:100%;border-radius:999px;transition:width .9s ease;}
+.bar-great{background:linear-gradient(90deg,#16a34a,#4ade80);}
+.bar-good{background:linear-gradient(90deg,#2563eb,#60a5fa);}
+.bar-ok{background:linear-gradient(90deg,#d97706,#fbbf24);}
+.bar-low{background:linear-gradient(90deg,#dc2626,#f87171);}
+.results-section-head{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--gray);margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--border);}
+.results-table{width:100%;border-collapse:collapse;text-align:left;font-size:.85rem;margin-bottom:6px;}
+.results-table th{background:var(--navy);color:white;padding:9px 12px;font-weight:800;}
+.results-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
+.results-table tr:nth-child(even) td{background:var(--light);}
+.tag-correct{color:var(--green);font-weight:900;}
+.tag-wrong{color:var(--red);font-weight:900;}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+.btn-restart{background:var(--navy);color:white;border:none;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;padding:14px 36px;border-radius:10px;cursor:pointer;}
+.btn-restart:hover{background:#253258;}
+.btn-print{background:var(--blue);color:white;border:none;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;padding:14px 36px;border-radius:10px;cursor:pointer;}
+.btn-print:hover{background:#1d4ed8;}
+@media(max-width:600px){.cover-title{font-size:1.9rem;}.final-big{font-size:3rem;}main{padding:14px 12px 50px;}}
+@media print{header,.tts-bar,.progress-bar,.progress-label,.btn-row,.q-read-btn,.finish-btn{display:none!important;}.final-results{display:block!important;}.quiz-page{display:none!important;}}
+</style>
+</head>
+<body>
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+<div class="cover-page" id="coverPage">
+  <div class="cover-stars">&#x2795; &#x2B50; &#x2795;</div>
+  <div class="cover-title">SBAC Math Review</div>
+  <div class="cover-sub">&#x2014; Comprehensive Practice &#x2014; Set 3</div>
+  <button class="cover-btn" onclick="showNameScreen()">&#x25B6;&nbsp; Start</button>
+</div>
+<div class="name-screen hidden" id="nameScreen">
+  <div class="cover-stars">&#x270F;&#xFE0F;</div>
+  <div class="name-title">What is your name?</div>
+  <div class="name-sub">Type your full name before you begin.</div>
+  <input class="name-input" id="nameInput" type="text" placeholder="First and Last Name" autocomplete="off"/>
+  <div class="name-error" id="nameError">&nbsp;</div>
+  <button class="name-btn" id="beginBtn" onclick="startReview()">Begin Review &#x2192;</button>
+  <button class="name-btn" id="resumeBtn" onclick="resumeReview()" style="display:none;background:#16a34a;margin-top:10px;">&#x25B6; Resume Where I Left Off</button>
+</div>
+<div id="appShell" style="display:none;">
+<header>
+  <div class="header-inner">
+    <div class="site-title">SBAC Math Review <span>&#x2013; Comprehensive Practice &#x2013; Set 3</span></div>
+    <div class="score-badge" id="scoreBadge">Score: 0 / 0</div>
+    <button id="pauseBtn" onclick="saveProgress()" style="background:#d97706;color:white;border:none;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:7px 16px;border-radius:8px;cursor:pointer;">&#x23F8; Pause &amp; Save</button>
+  </div>
+  <div class="tts-bar">
+    <span class="tts-label">&#x1F50A; Read Aloud:</span>
+    <span class="tts-label" style="color:#60a5fa;font-weight:600;font-size:.8rem;">Click the &#x1F50A; button on any question to hear it read aloud.</span>
+    <button class="tts-btn stop" onclick="stopReading()">&#x23F9; Stop</button>
+    <span class="tts-status" id="ttsStatus"></span>
+  </div>
+</header>
+<main>
+  <div class="progress-label">Overall Progress</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="quiz-page active" id="quizPage">
+    <div class="questions-box" id="questionsBox"></div>
+    <button class="finish-btn" onclick="checkFinished()">&#x2705; Finish &amp; See My Results</button>
+  </div>
+  <div class="final-results" id="finalResults">
+    <div class="final-hero">
+      <div class="final-name" id="finalName"></div>
+      <div class="final-overall-label">Overall Score</div>
+      <div class="final-big" id="finalScore"></div>
+      <div class="final-pct" id="finalPct"></div>
+      <div class="final-count" id="finalCount"></div>
+      <div class="final-msg" id="finalMsg"></div>
+      <div class="submit-status" id="submitStatus"></div>
+    </div>
+    <div class="section-scores-label">Score by Category</div>
+    <div class="section-scores" id="sectionScoreCards"></div>
+    <div id="detailedResults"></div>
+    <div class="btn-row">
+      <button class="btn-print" onclick="window.print()">&#x1F5A8; Print Results</button>
+      <button class="btn-restart" onclick="restartAll()">&#x1F504; Start Over</button>
+    </div>
+  </div>
+</main>
+</div>
+<script>
+// F(n,d) renders a stacked fraction safely at runtime
+function F(n,d){return '<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>';}
+
+// Visuals as template strings \u2014 safe because they are in backtick literals
+const VISUALS = {
+  2: `<div class="visual-wrap add-stack-wrap"><div class="add-stack"><div>&nbsp;&nbsp;6,847</div><div>+ 4,295</div><div class="add-line"></div></div></div>`,
+  3: `<div class="visual-wrap"><svg viewBox="0 0 420 70" width="100%" style="max-width:420px" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c3r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#1a2744"/></marker><marker id="c3l" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3z" fill="#1a2744"/></marker></defs><line x1="18" y1="38" x2="402" y2="38" stroke="#1a2744" stroke-width="2" marker-end="url(#c3r)" marker-start="url(#c3l)"/><line x1="80" y1="30" x2="80" y2="46" stroke="#1a2744" stroke-width="1.5"/><line x1="160" y1="30" x2="160" y2="46" stroke="#1a2744" stroke-width="1.5"/><line x1="240" y1="30" x2="240" y2="46" stroke="#1a2744" stroke-width="1.5"/><line x1="320" y1="30" x2="320" y2="46" stroke="#1a2744" stroke-width="1.5"/><circle cx="240" cy="38" r="5" fill="#1a2744"/><text x="240" y="18" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" font-weight="700">K</text><text x="80" y="62" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700">3.4</text><text x="160" y="62" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700">3.5</text><text x="320" y="62" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700">3.7</text></svg></div>`,
+  16:`<div class="visual-wrap"><div class="tri-wrap"><div class="tri-item"><svg viewBox="0 0 90 80" width="90" height="80"><polygon points="45,6 6,74 84,74" fill="none" stroke="#1a2744" stroke-width="2.5" stroke-linejoin="round"/></svg><div class="tri-label">Triangle 1</div></div><div class="tri-item"><svg viewBox="0 0 90 80" width="90" height="80"><polygon points="6,6 6,74 84,74" fill="none" stroke="#1a2744" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="58" width="16" height="16" fill="none" stroke="#1a2744" stroke-width="2"/></svg><div class="tri-label">Triangle 2</div></div><div class="tri-item"><svg viewBox="0 0 110 80" width="110" height="80"><polygon points="6,6 6,74 104,74" fill="none" stroke="#1a2744" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="58" width="16" height="16" fill="none" stroke="#1a2744" stroke-width="2"/></svg><div class="tri-label">Triangle 3</div></div></div></div>`,
+  23:`<div class="visual-wrap"><svg viewBox="0 0 420 80" width="100%" style="max-width:420px" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c23r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#1a2744"/></marker><marker id="c23l" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3z" fill="#1a2744"/></marker></defs><line x1="18" y1="40" x2="402" y2="40" stroke="#1a2744" stroke-width="2" marker-end="url(#c23r)" marker-start="url(#c23l)"/><line x1="80" y1="32" x2="80" y2="48" stroke="#1a2744" stroke-width="1.5"/><line x1="160" y1="32" x2="160" y2="48" stroke="#1a2744" stroke-width="1.5"/><line x1="240" y1="32" x2="240" y2="48" stroke="#1a2744" stroke-width="1.5"/><line x1="320" y1="32" x2="320" y2="48" stroke="#1a2744" stroke-width="1.5"/><circle cx="160" cy="40" r="5" fill="#2563eb"/><circle cx="320" cy="40" r="5" fill="#2563eb"/><text x="80" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700">0</text><text x="160" y="66" text-anchor="middle" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#2563eb">C</text><text x="240" y="64" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800">1/2</text><text x="320" y="66" text-anchor="middle" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#2563eb">G</text></svg></div>`,
+  28:`<div class="visual-wrap"><svg viewBox="0 0 130 220" width="130" height="220" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="127" width="58" height="58" fill="#93c5fd" opacity="0.55"/><rect x="36" y="35" width="58" height="150" fill="none" stroke="#1a2744" stroke-width="2.5"/><line x1="30" y1="185" x2="36" y2="185" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="189" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">10</text><line x1="30" y1="168" x2="36" y2="168" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="172" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">20</text><line x1="30" y1="152" x2="36" y2="152" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="156" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">30</text><line x1="30" y1="135" x2="36" y2="135" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="139" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">40</text><line x1="30" y1="118" x2="36" y2="118" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="122" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">50</text><line x1="30" y1="102" x2="36" y2="102" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="106" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">60</text><line x1="30" y1="85" x2="36" y2="85" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="89" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">70</text><line x1="30" y1="68" x2="36" y2="68" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="72" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">80</text><line x1="30" y1="52" x2="36" y2="52" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="56" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">90</text><line x1="30" y1="35" x2="36" y2="35" stroke="#1a2744" stroke-width="1.5"/><text x="28" y="39" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">100</text><line x1="36" y1="127" x2="94" y2="127" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3,2"/><text x="65" y="212" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#1a2744">mL</text></svg></div>`,
+  34:`<div class="visual-wrap"><svg viewBox="0 0 240 160" width="240" height="160" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c34r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#1a2744"/></marker><marker id="c34l" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3z" fill="#1a2744"/></marker></defs><line x1="10" y1="110" x2="230" y2="110" stroke="#1a2744" stroke-width="2" marker-end="url(#c34r)" marker-start="url(#c34l)"/><line x1="130" y1="110" x2="60" y2="22" stroke="#1a2744" stroke-width="2" marker-end="url(#c34r)"/><path d="M 110,110 A 20,20 0 0,1 120,92" fill="none" stroke="#2563eb" stroke-width="1.8"/><text x="96" y="106" font-family="sans-serif" font-size="10" font-weight="800" fill="#2563eb">65&#xB0;</text><text x="55" y="16" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#1a2744">R</text><text x="6" y="130" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#1a2744">P</text><text x="128" y="132" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#1a2744">Q</text><text x="220" y="130" font-family="serif" font-size="15" font-style="italic" font-weight="700" fill="#1a2744">S</text></svg></div>`
+};
+
+// All question data uses plain text \u2014 F() called at render time
+const questions = [
+  { id:1, type:'table', category:'fractions',
+    stem:'Decide whether each expression is equal to ' + F('3','4') + '. Click the correct column for each row.',
+    colHeaders:['Equal to ' + F('3','4'), 'Not Equal to ' + F('3','4')],
+    rows:[
+      {label:F('1','4')+' + '+F('2','4'), correct:0},
+      {label:F('2','4')+' + '+F('2','4'), correct:1},
+      {label:F('1','4')+' + '+F('1','4')+' + '+F('1','4'), correct:0}
+    ],
+    explanation:'1/4+2/4=3/4 \u2014 EQUAL. 2/4+2/4=4/4 \u2014 NOT equal to 3/4. 1/4+1/4+1/4=3/4 \u2014 EQUAL.'
+  },
+  { id:2, type:'mc', category:'operations',
+    stem:'Enter the sum.',
+    choices:['10,142','11,142','11,242','12,142'], correct:1,
+    explanation:'6,847 + 4,295 = 11,142. Add column by column right to left, carrying as needed.'
+  },
+  { id:3, type:'mc', category:'placevalue',
+    stem:'Enter the decimal value of the unknown number located at point <em>K</em>.',
+    choices:['3.5','3.55','3.6','3.65'], correct:2,
+    explanation:'The number line shows 3.4, 3.5, K, 3.7. Each tick is 0.1 apart. K = 3.5 + 0.1 = 3.6.'
+  },
+  { id:4, type:'mc', category:'fractions',
+    stem:'Enter the fraction that is equivalent to the expression ' + F('1','6') + ' + ' + F('1','6') + ' + ' + F('1','6') + ' + ' + F('1','6') + ' + ' + F('1','6') + '.',
+    choices:[F('1','6'),F('4','6'),F('5','6'),F('5','30')], correct:2,
+    explanation:'Add the numerators: 1+1+1+1+1=5, keep the denominator: 5/6.'
+  },
+  { id:5, type:'mc', category:'multdiv',
+    stem:'Owen collects 4 times as many baseball cards as Finn. Finn has 7 cards. How many cards does Owen have?',
+    choices:['11','21','28','47'], correct:2,
+    explanation:'Owen = 4 \u00d7 7 = 28 cards.'
+  },
+  { id:6, type:'mc', category:'multdiv',
+    stem:'Which list has <strong>all</strong> of the factors of 24?',
+    choices:['1, 2, 3, 4, 6, 8, 24','1, 2, 3, 4, 6, 8, 12, 24','1, 2, 4, 6, 8, 12, 24','1, 2, 3, 6, 8, 12, 24'], correct:1,
+    explanation:'Factors of 24: 1\u00d724, 2\u00d712, 3\u00d78, 4\u00d76. Full list: 1, 2, 3, 4, 6, 8, 12, 24.'
+  },
+  { id:7, type:'table', category:'operations',
+    stem:'Two classes raised money for charity. Mrs. Webb\u2019s class: $27 in October, 3\u00d7 as much in November. Mr. Diaz\u2019s class: $19 in October, 4\u00d7 as much in November. Which comparison is correct for November?',
+    colHeaders:['Webb (81) > Diaz (76)','Webb (81) < Diaz (76)'],
+    rows:[{label:'Compare the two classes\u2019 November totals:', correct:0}],
+    explanation:'Webb: 27\u00d73=81. Diaz: 19\u00d74=76. Since 81 > 76, Webb\u2019s class raised more.'
+  },
+  { id:8, type:'mc', category:'multdiv',
+    stem:'A movie theater has 12 times as many seats in the main hall as in the small hall. The main hall has 300 seats. Which equation finds the number of seats in the small hall?',
+    choices:['\u25a1 \u00d7 12 = 300','\u25a1 + 12 = 300','300 - 12 = \u25a1','12 \u00f7 \u25a1 = 300'], correct:0,
+    explanation:'Main = 12 \u00d7 Small, so \u25a1 \u00d7 12 = 300. Solve: 300 \u00f7 12 = 25 seats.'
+  },
+  { id:9, type:'mc', category:'multdiv',
+    stem:'Kyle scores 9 times as many points as Devon. Devon scores 7 points. How many points does Kyle score?',
+    choices:['16','56','63','72'], correct:2,
+    explanation:'Kyle = 9 \u00d7 7 = 63 points.'
+  },
+  { id:10, type:'mc', category:'operations',
+    stem:'Which expression is equal to 14 \u00d7 23?',
+    choices:['(10+4) + (20+3)','(10+4) \u00d7 (20+3)','(10\u00d74) \u00d7 (20\u00d73)','(10\u00d74) + (20\u00d73)'], correct:1,
+    explanation:'14=10+4 and 23=20+3, so 14\u00d723 = (10+4)\u00d7(20+3) using the distributive property.'
+  },
+  { id:11, type:'truefalse', category:'fractions',
+    stem:'Select <strong>True</strong> if the equation is true. Select <strong>False</strong> if it is <strong>not</strong> true.',
+    rows:[
+      {label:F('4','8')+' = '+F('1','2'), correct:0},
+      {label:F('2','5')+' = '+F('1','3'), correct:1},
+      {label:F('9','12')+' = '+F('3','4'), correct:0}
+    ],
+    explanation:'4/8 = 1/2 (both = 0.5) \u2014 TRUE. 2/5=0.4 \u2260 1/3\u22480.333 \u2014 FALSE. 9/12 = 3/4 (both = 0.75) \u2014 TRUE.'
+  },
+  { id:12, type:'mc', category:'placevalue',
+    stem:'Round 3,751 to the nearest hundred.',
+    choices:['3,700','3,750','3,800','4,000'], correct:2,
+    explanation:'The tens digit is 5. Since 5 \u2265 5, round the hundreds digit up from 7 to 8. Answer: 3,800.'
+  },
+  { id:13, type:'mc', category:'multdiv',
+    stem:'Ms. Chen has 50 pencils to give out to 8 students one at a time until all are gone. How many students would get more than 6 pencils?',
+    choices:['8','4','3','2'], correct:3,
+    explanation:'50 \u00f7 8 = 6 remainder 2. All 8 students get 6 pencils. The 2 leftover go to 2 students giving them 7 each. So 2 students get more than 6.'
+  },
+  { id:14, type:'mc', category:'multdiv',
+    stem:'A tree is 84 feet tall. A bush is 12 feet tall. How many times as tall as the bush is the tree?',
+    choices:['6','7','8','9'], correct:1,
+    explanation:'84 \u00f7 12 = 7. The tree is 7 times as tall as the bush.'
+  },
+  { id:15, type:'mc', category:'multdiv',
+    stem:'Sofia is thinking of a number. It is composite. It is a factor of 18. It is even. It is less than 7. What is the number?',
+    choices:['2','3','6','9'], correct:2,
+    explanation:'Factors of 18 less than 7: 1, 2, 3, 6. Even ones: 2 and 6. Composite (not prime): only 6 qualifies. Answer: 6.'
+  },
+  { id:16, type:'table', category:'geometry',
+    stem:'Decide whether the shape appears to be a right triangle. Select <strong>Yes</strong> or <strong>No</strong> for each triangle.',
+    colHeaders:['Yes','No'],
+    rows:[
+      {label:'Triangle 1', correct:1},
+      {label:'Triangle 2', correct:0},
+      {label:'Triangle 3', correct:0}
+    ],
+    explanation:'Triangle 1 is equilateral with no right angle \u2014 NO. Triangles 2 and 3 each have a visible 90\u00b0 corner \u2014 YES.'
+  },
+  { id:17, type:'table', category:'fractions',
+    stem:'Click in the chart to match equal fractions.',
+    colHeaders:[F('2','8'), F('3','6'), F('6','10')],
+    rows:[
+      {label:F('1','2'), correct:1},
+      {label:F('1','4'), correct:0},
+      {label:F('3','5'), correct:2}
+    ],
+    explanation:'1/2 = 3/6. \u00a0 1/4 = 2/8. \u00a0 3/5 = 6/10.'
+  },
+  { id:18, type:'mc', category:'operations',
+    stem:'Enter the number that makes the equation true: 53 \u00d7 76 = (50+3) \u00d7 (70+\u25a1)',
+    choices:['3','6','7','76'], correct:1,
+    explanation:'Since 76 = 70 + 6, the missing number is 6.'
+  },
+  { id:19, type:'mc', category:'fractions',
+    stem:'Tyler says ' + F('5','8') + ' can <strong>only</strong> be written as ' + F('1','8') + '+' + F('1','8') + '+' + F('1','8') + '+' + F('1','8') + '+' + F('1','8') + '. Select the sum that proves Tyler is incorrect.',
+    choices:[
+      F('2','8')+' + '+F('2','8'),
+      F('4','8')+' + '+F('2','8'),
+      F('3','8')+' + '+F('2','8'),
+      F('1','8')+' + '+F('3','8')+' + '+F('2','8')
+    ], correct:2,
+    explanation:'Choice C: 3/8 + 2/8 = 5/8. This proves Tyler wrong because there is another way to write 5/8.'
+  },
+  { id:20, type:'table', category:'operations',
+    stem:'A teacher writes 4 \u00d7 6 \u00d7 8 on the board. Select <strong>Yes</strong> or <strong>No</strong> for each expression.',
+    colHeaders:['Yes','No'],
+    rows:[
+      {label:'(6 \u00d7 8) \u00d7 4', correct:0},
+      {label:'(4 \u00d7 6) \u00d7 (3 + 5)', correct:0},
+      {label:'(2 + 2) \u00d7 (6 \u00d7 8)', correct:0},
+      {label:'(4 \u00d7 8) + (6 \u00d7 3)', correct:1}
+    ],
+    explanation:'4\u00d76\u00d78=192. (6\u00d78)\u00d74=192\u2014YES. (4\u00d76)\u00d7(3+5)=192\u2014YES. (2+2)\u00d7(6\u00d78)=192\u2014YES. (4\u00d78)+(6\u00d73)=50\u2014NO.'
+  },
+  { id:21, type:'ms', category:'placevalue',
+    stem:'What digit could go in the box to make the comparison true? <strong>7.35 &gt; 7.&#9744;5</strong> \u2014 Select <strong>all</strong> the digits that could go in the box.',
+    choices:['0','1','2','3'], correctSet:[0,1,2],
+    explanation:'The tenths digit must be less than 3 for 7.35 to be greater. Digits 0, 1, and 2 all work. Digit 3 makes both sides equal.'
+  },
+  { id:22, type:'ms', category:'fractions',
+    stem:'Use this comparison: ' + F('5','\u25a1') + ' \u00d7 3 &lt; 3 \u2014 Select <strong>all</strong> the numbers that make this true.',
+    choices:['4','5','6','7'], correctSet:[2,3],
+    explanation:'For 5/\u25a1 \u00d7 3 < 3, the fraction 5/\u25a1 must be less than 1, so the denominator must be greater than 5. \u25a1=6: 5/6\u00d73=2.5<3 \u2713. \u25a1=7: 5/7\u00d73\u22482.1<3 \u2713. \u25a1=4: 5/4\u00d73=3.75>3 \u2717. \u25a1=5: 5/5\u00d73=3 not less than 3 \u2717.'
+  },
+  { id:23, type:'mc', category:'fractions',
+    stem:'On the number line, <em>C</em> represents ' + F('1','4') + '. The point ' + F('1','2') + ' is also labeled. Point <em>G</em> is one equal space to the right of ' + F('1','2') + '. What number does <em>G</em> represent?',
+    choices:[F('1','2'),'1',F('3','4'),F('5','4')], correct:2,
+    explanation:'Each space is 1/4. G = 1/2 + 1/4 = 2/4 + 1/4 = 3/4.'
+  },
+  { id:24, type:'truefalse', category:'fractions',
+    stem:'Kevin has ' + F('7','10') + ' of a candy bar. He gives ' + F('2','10') + ' to Sofia and ' + F('3','10') + ' to Ben. He keeps the rest. Select <strong>True</strong> or <strong>False</strong> for each comparison.',
+    rows:[
+      {label:'Sofia has more candy than Kevin.', correct:1},
+      {label:'Ben has more candy than Sofia.', correct:0},
+      {label:'Kevin has the same amount as Sofia.', correct:0}
+    ],
+    explanation:'Kevin keeps 7/10-2/10-3/10=2/10. Sofia=2/10. Ben=3/10. Sofia(2/10) > Kevin(2/10)? NO \u2014 FALSE. Ben(3/10) > Sofia(2/10)? YES \u2014 TRUE. Kevin(2/10) = Sofia(2/10)? YES \u2014 TRUE.'
+  },
+  { id:25, type:'mc', category:'operations',
+    stem:'Alex wants to add 43,672 and 9,540. He enters 43,272 + 9,540 by mistake. What can Alex do to correct his mistake?',
+    choices:['Add 400','Add 40','Subtract 400','Subtract 40'], correct:0,
+    explanation:'43,672 - 43,272 = 400. He entered 400 too little, so he must add 400 to his result.'
+  },
+  { id:26, type:'mc', category:'fractions',
+    stem:'Enter the unknown number: \u25a1 = 30 \u00d7 ' + F('1','5'),
+    choices:['6','5','12','15'], correct:0,
+    explanation:'30 \u00d7 1/5 means 30 \u00f7 5 = 6.'
+  },
+  { id:27, type:'mc', category:'placevalue',
+    stem:'Enter the unknown number: <strong>7 weeks = ________ days</strong>',
+    choices:['42','49','56','63'], correct:1,
+    explanation:'1 week = 7 days. 7 \u00d7 7 = 49 days.'
+  },
+  { id:28, type:'mc', category:'placevalue',
+    stem:'Alaina started with the amount of water shown in the graduated cylinder. She poured out 18 milliliters. How many milliliters are left?',
+    choices:['18 mL','27 mL','32 mL','37 mL'], correct:1,
+    explanation:'The cylinder shows 45 mL. 45 - 18 = 27 milliliters remaining.'
+  },
+  { id:29, type:'mc', category:'multdiv',
+    stem:'Alex is packing sandwiches into boxes. Each box holds 15 sandwiches. He estimates he has about 400 sandwiches and needs about 25 boxes. Select the choice that <strong>best</strong> explains whether this is reasonable.',
+    choices:[
+      '15 rounds to 20, and 400 \u00f7 20 = 20. So 25 boxes is NOT a reasonable estimate.',
+      '15 \u00d7 25 = 375, which rounds to 400. So 25 boxes is a reasonable estimate.',
+      '15 rounds to 10, and 400 \u00f7 10 = 40. So 25 boxes is NOT a reasonable estimate.',
+      '15 \u00d7 25 = 375, which rounds to 500. So 25 boxes is NOT a reasonable estimate.'
+    ], correct:1,
+    explanation:'15 \u00d7 25 = 375, which rounds to 400. So 25 boxes is a reasonable estimate for 400 sandwiches.'
+  },
+  { id:30, type:'mc', category:'placevalue',
+    stem:'Round 847,362 to the nearest ten-thousand.',
+    choices:['840,000','847,000','850,000','900,000'], correct:2,
+    explanation:'The thousands digit is 7. Since 7 \u2265 5, round the ten-thousands digit up from 4 to 5. Answer: 850,000.'
+  },
+  { id:31, type:'mc', category:'fractions',
+    stem:'Tom ordered ' + F('1','5') + ' of a pie for each guest. He ordered a whole number of pies with none left over. Which is a possible number of guests?',
+    choices:['8','10','12','14'], correct:1,
+    explanation:'Guests must be a multiple of 5. 10 \u00d7 1/5 = 2 whole pies \u2714. 8, 12, and 14 are not multiples of 5.'
+  },
+  { id:32, type:'mc', category:'operations',
+    stem:'Ava collects 15 stickers. Ben collects 5 times as many stickers as Ava. Clara collects 30 fewer stickers than Ben. How many total stickers do all three collect?',
+    choices:['120','125','135','145'], correct:2,
+    explanation:'Ava=15. Ben=15\u00d75=75. Clara=75-30=45. Total: 15+75+45=135 stickers.'
+  },
+  { id:33, type:'truefalse', category:'fractions',
+    stem:'Select <strong>True</strong> if the comparison is true. Select <strong>False</strong> if it is <strong>not</strong> true.',
+    rows:[
+      {label:F('3','8')+' < '+F('2','5'), correct:0},
+      {label:F('7','10')+' > '+F('3','4'), correct:1},
+      {label:F('2','3')+' > '+F('5','8'), correct:0}
+    ],
+    explanation:'3/8=0.375 < 2/5=0.4 \u2014 TRUE. 7/10=0.7 > 3/4=0.75? NO \u2014 FALSE. 2/3\u22480.667 > 5/8=0.625 \u2014 TRUE.'
+  },
+  { id:34, type:'mc', category:'geometry',
+    stem:'Use the diagram. The measure of \u2220PQR = 65\u00b0. The measure of \u2220PQS = 180\u00b0 (a straight line). What is the measure of \u2220RQS?',
+    choices:['65\u00b0','90\u00b0','115\u00b0','145\u00b0'], correct:2,
+    explanation:'\u2220PQS = 180\u00b0. \u2220PQR = 65\u00b0. So \u2220RQS = 180\u00b0 - 65\u00b0 = 115\u00b0.'
+  }
+];
+
+const categories = {
+  fractions:  { label:'Fractions',                 ids:[1,4,11,17,19,22,23,24,26,31,33] },
+  operations: { label:'Addition &amp; Subtraction',ids:[2,7,10,18,20,25,32] },
+  multdiv:    { label:'Multiplication &amp; Division', ids:[5,6,8,9,13,14,15,29] },
+  placevalue: { label:'Rounding &amp; Decimals',   ids:[3,12,21,27,28,30] },
+  geometry:   { label:'Shapes &amp; Angles',       ids:[16,34] }
+};
+
+let totalCorrect=0,totalAnswered=0;
+const answered={},tableRowAnswered={},msSelections={};
+let studentName='';
+let totalQuestions=0;
+questions.forEach(function(q){totalQuestions+=(q.type==='table'||q.type==='truefalse')?q.rows.length:1;});
+const catCorrect={},catTotal={};
+Object.keys(categories).forEach(function(cat){
+  catCorrect[cat]=0;catTotal[cat]=0;
+  categories[cat].ids.forEach(function(id){
+    var q=questions.find(function(x){return x.id===id;});
+    if(!q)return;
+    catTotal[cat]+=(q.type==='table'||q.type==='truefalse')?q.rows.length:1;
+  });
+});
+
+function showNameScreen(){document.getElementById('coverPage').classList.add('hidden');document.getElementById('nameScreen').classList.remove('hidden');setTimeout(function(){document.getElementById('nameInput').focus();},100);}
+document.addEventListener('DOMContentLoaded',function(){var inp=document.getElementById('nameInput');if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter')startReview();});checkResumeAvailable();});
+function startReview(){
+  var val=document.getElementById('nameInput').value.trim();
+  if(!val){document.getElementById('nameError').textContent='Please enter your name to continue.';return;}
+  studentName=val;
+  document.getElementById('nameScreen').classList.add('hidden');
+  document.getElementById('appShell').style.display='block';
+  buildQuiz();updateScore();
+}
+var ttsActive=false;
+function setTtsStatus(msg){var el=document.getElementById('ttsStatus');if(el)el.textContent=msg;}
+function stopReading(){window.speechSynthesis.cancel();ttsActive=false;setTtsStatus('');}
+function speakText(text){if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(text);u.rate=0.92;window.speechSynthesis.speak(u);}
+// Read All removed \u2014 per-question reading only
+function fracToWords(text){
+  var cardinals={
+    '0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five',
+    '6':'six','7':'seven','8':'eight','9':'nine','10':'ten',
+    '11':'eleven','12':'twelve','13':'thirteen','14':'fourteen',
+    '15':'fifteen','16':'sixteen','20':'twenty','24':'twenty four',
+    '27':'twenty seven','31':'thirty one','32':'thirty two','36':'thirty six'
+  };
+  var ordinals={
+    '2':'halves','3':'thirds','4':'fourths','5':'fifths','6':'sixths',
+    '7':'sevenths','8':'eighths','9':'ninths','10':'tenths','11':'elevenths',
+    '12':'twelfths','16':'sixteenths'
+  };
+  function numWord(n){ return cardinals[n]||n; }
+  function denWord(n,top){
+    if(n==='2') return top==='1'?'half':'halves';
+    if(n==='4') return top==='1'?'fourth':'fourths';
+    if(n==='3') return top==='1'?'third':'thirds';
+    return ordinals[n]||(n+'ths');
+  }
+  function fracPhrase(top,bot){ return numWord(top)+' '+denWord(bot,top); }
+  text=text.replace(/(\d+)\n(\d+)/g,function(m,n,d){return fracPhrase(n,d);});
+  text=text.replace(/(\d+)\s*\/\s*(\d+)/g,function(m,n,d){return fracPhrase(n,d);});
+  text=text.replace(/\u00d7/g,' times ');
+  text=text.replace(/(\d)\s*[xX]\s*(\d)/g,function(m,a,b){return a+' times '+b;});
+  text=text.replace(/\u00f7/g,' divided by ');
+  text=text.replace(/\u2212/g,' minus ');
+  text=text.replace(/\u25a1/g,' blank ');
+  text=text.replace(/\u2220/g,'angle ');
+  text=text.replace(/\u00b0/g,' degrees');
+  text=text.replace(/\u2265/g,' greater than or equal to ');
+  text=text.replace(/\u2248/g,' approximately ');
+  text=text.replace(/&gt;/g,' is greater than ');
+  text=text.replace(/&lt;/g,' is less than ');
+  text=text.replace(/\s{2,}/g,' ').trim();
+  return text;
+}
+function readCard(id){
+  var cardEl=document.getElementById('qcard-'+id);
+  readQuestionCard(cardEl);
+}
+function readQuestionCard(cardEl){
+  if(!cardEl)return;
+  stopReading();
+  setTtsStatus('Reading...');
+  var stemEl=cardEl.querySelector('.q-stem');
+  var raw=stemEl?(stemEl.innerText||stemEl.textContent):(cardEl.innerText||cardEl.textContent);
+  var text=fracToWords(raw.replace(/[\s]+/g,' ').trim());
+  speakText(text);
+}
+
+function shuffle(arr){
+  for(var i=arr.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;
+  }
+  return arr;
+}
+function buildQuiz(){
+  var box=document.getElementById('questionsBox');box.innerHTML='';
+  shuffle(questions).forEach(function(q){box.appendChild(createCard(q));});
+}
+
+function createCard(q){
+  var div=document.createElement('div');div.className='question-card';div.id='qcard-'+q.id;
+  var visual=VISUALS[q.id]||'';
+  var inner='';
+  if(q.type==='mc'){
+    var ch=q.choices.map(function(c,i){
+      return '<li><button class="choice-btn" id="cb-'+q.id+'-'+i+'" onclick="answerMC('+q.id+','+i+','+q.correct+',this)"><span class="letter">'+['A','B','C','D'][i]+'.</span><span>'+c+'</span></button></li>';
+    }).join('');
+    inner=visual+'<ul class="choices">'+ch+'</ul><div class="feedback" id="fb-'+q.id+'"></div>';
+  } else if(q.type==='ms'){
+    var mc=q.choices.map(function(c,i){
+      return '<button class="ms-btn" id="ms-'+q.id+'-'+i+'" onclick="toggleMS('+q.id+','+i+')"><span class="ms-checkbox" id="mscb-'+q.id+'-'+i+'"></span>'+c+'</button>';
+    }).join('');
+    inner=visual+'<div class="multi-select-choices">'+mc+'</div><button class="ms-submit-btn" id="ms-sub-'+q.id+'" onclick="submitMS('+q.id+')">Submit Selection</button><div class="feedback" id="fb-'+q.id+'"></div>';
+  } else if(q.type==='table'||q.type==='truefalse'){
+    var cols=q.type==='truefalse' ? ['True','False'] : q.colHeaders;
+    var tbl='<table class="q-table"><thead><tr><th class="row-head">Statement</th>';
+    cols.forEach(function(c){tbl+='<th>'+c+'</th>';});
+    tbl+='</tr></thead><tbody>';
+    q.rows.forEach(function(row,rIdx){
+      tbl+='<tr><td class="row-label">'+row.label+'</td>';
+      cols.forEach(function(c,cIdx){
+        var lbl=q.type==='truefalse'?(cIdx===0?'True':'False'):cols[cIdx];
+        tbl+='<td><button class="tbl-choice" id="tc-'+q.id+'-'+rIdx+'-'+cIdx+'" onclick="answerTable('+q.id+','+rIdx+','+cIdx+','+row.correct+','+cols.length+')">'+lbl+'</button></td>';
+      });
+      tbl+='</tr>';
+    });
+    tbl+='</tbody></table><div class="feedback" id="fb-'+q.id+'"></div>';
+    inner=visual+tbl;
+  }
+  div.innerHTML='<div class="q-header"><div class="q-num">'+q.id+'</div><div class="q-stem">'+q.stem+'</div><button class="q-read-btn" onclick="readCard('+q.id+')" title="Read aloud">&#x1F50A;</button></div>'+inner;
+
+  return div;
+}
+
+function getQ(id){return questions.find(function(x){return x.id===id;});}
+
+function answerMC(qId,chosen,correct,btn){
+  if(answered[qId])return;
+  var q=getQ(qId);
+  answered[qId]={chosen:chosen,correct:correct};
+  totalAnswered++;var isCorrect=chosen===correct;
+  if(isCorrect){totalCorrect++;catCorrect[q.category]++;}
+  for(var i=0;i<4;i++){var b=document.getElementById('cb-'+qId+'-'+i);if(!b)continue;b.disabled=true;if(i===correct)b.classList.add('correct');else if(i===chosen&&!isCorrect)b.classList.add('wrong');}
+  showFeedback(qId,isCorrect,q.explanation);updateScore();saveProgress();
+}
+
+function toggleMS(qId,idx){
+  if(answered[qId])return;
+  if(!msSelections[qId])msSelections[qId]={};
+  msSelections[qId][idx]=!msSelections[qId][idx];
+  var btn=document.getElementById('ms-'+qId+'-'+idx);
+  var cb=document.getElementById('mscb-'+qId+'-'+idx);
+  if(msSelections[qId][idx]){btn.classList.add('selected');if(cb)cb.textContent='\u2713';}
+  else{btn.classList.remove('selected');if(cb)cb.textContent='';}
+}
+
+function submitMS(qId){
+  if(answered[qId])return;
+  var q=getQ(qId);
+  var correctSet=q.correctSet;
+  var sel=msSelections[qId]||{};
+  var chosen=Object.keys(sel).filter(function(k){return sel[k];}).map(Number);
+  var isCorrect=correctSet.length===chosen.length&&correctSet.every(function(c){return chosen.indexOf(c)!==-1;});
+  answered[qId]={chosen:chosen,correct:correctSet};
+  totalAnswered++;if(isCorrect){totalCorrect++;catCorrect[q.category]++;}
+  for(var i=0;i<q.choices.length;i++){
+    var btn=document.getElementById('ms-'+qId+'-'+i);if(!btn)continue;btn.disabled=true;
+    if(correctSet.indexOf(i)!==-1&&chosen.indexOf(i)!==-1)btn.classList.add('correct');
+    else if(correctSet.indexOf(i)!==-1&&chosen.indexOf(i)===-1)btn.classList.add('missed');
+    else if(correctSet.indexOf(i)===-1&&chosen.indexOf(i)!==-1)btn.classList.add('wrong');
+  }
+  var sub=document.getElementById('ms-sub-'+qId);if(sub)sub.disabled=true;
+  showFeedback(qId,isCorrect,q.explanation);updateScore();saveProgress();
+}
+
+function answerTable(qId,rIdx,chosen,correct,numCols){
+  var rowKey=qId+'-'+rIdx;
+  if(tableRowAnswered[rowKey])return;
+  tableRowAnswered[rowKey]=true;totalAnswered++;
+  var q=getQ(qId);
+  var isCorrect=chosen===correct;
+  if(isCorrect){totalCorrect++;catCorrect[q.category]++;}
+  for(var c=0;c<numCols;c++){var btn=document.getElementById('tc-'+qId+'-'+rIdx+'-'+c);if(!btn)continue;btn.disabled=true;if(c===correct)btn.classList.add('correct');else if(c===chosen&&!isCorrect)btn.classList.add('wrong');}
+  if(!answered[qId])answered[qId]={};
+  answered[qId][rIdx]=isCorrect;
+  if(Object.keys(answered[qId]).length>=q.rows.length){var allRight=Object.values(answered[qId]).every(Boolean);showFeedback(qId,allRight,q.explanation);}
+  updateScore();
+}
+
+function showFeedback(qId,isCorrect,explanation){
+  var fb=document.getElementById('fb-'+qId);if(!fb)return;
+  fb.textContent=(isCorrect?'\u2705 Correct! ':'\u274c Not quite. ')+explanation;
+  fb.className='feedback show '+(isCorrect?'correct':'wrong');
+}
+
+function updateScore(){
+  document.getElementById('scoreBadge').textContent='Score: '+totalCorrect+' correct | '+totalAnswered+' of '+totalQuestions+' answered';
+  document.getElementById('progressFill').style.width=(totalQuestions>0?(totalAnswered/totalQuestions)*100:0)+'%';
+}
+
+function checkFinished(){
+  // Count unanswered questions
+  var unanswered=[];
+  questions.forEach(function(q){
+    if(q.type==='table'||q.type==='truefalse'){
+      q.rows.forEach(function(row,rIdx){
+        if(!tableRowAnswered[q.id+'-'+rIdx]) unanswered.push('Q'+q.id);
+      });
+    } else if(q.type==='ms'){
+      if(!answered[q.id]) unanswered.push('Q'+q.id);
+    } else {
+      if(!answered[q.id]) unanswered.push('Q'+q.id);
+    }
+  });
+  if(unanswered.length>0){
+    alert('You still have '+unanswered.length+' unanswered question(s). Please answer all questions before finishing!');
+    // Scroll to first unanswered
+    var firstId=unanswered[0].replace('Q','');
+    var card=document.getElementById('qcard-'+firstId);
+    if(card)card.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  try{stopReading();}catch(e){}
+  document.getElementById('quizPage').classList.remove('active');
+  document.getElementById('finalResults').style.display='block';
+  var pct=Math.round((totalCorrect/totalQuestions)*100);
+  document.getElementById('finalName').textContent='Student: '+studentName;
+  document.getElementById('finalScore').textContent=totalCorrect+' / '+totalQuestions;
+  document.getElementById('finalPct').textContent=pct+'%';
+  document.getElementById('finalCount').textContent='All '+totalQuestions+' questions completed';
+  var msg=pct>=90?'\u2b50 Outstanding! You are a math superstar!':pct>=75?'&#x1F389; Great job! Strong math skills!':pct>=60?'&#x1F44D; Good effort! Keep practicing!':'&#x1F4DA; Keep reviewing \u2014 you\u2019ve got this!';
+  document.getElementById('finalMsg').innerHTML=msg;
+  buildSectionCards();buildDetailedTable();
+  try{submitToGoogleForm(studentName,totalCorrect+'/'+totalQuestions,pct);document.getElementById('submitStatus').textContent='\u2705 Results sent to your teacher!';}
+  catch(e){document.getElementById('submitStatus').textContent='Results ready!';}
+  speakText('You finished! You got '+totalCorrect+' out of '+totalQuestions+' correct!');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildSectionCards(){
+  var container=document.getElementById('sectionScoreCards');container.innerHTML='';
+  Object.keys(categories).forEach(function(cat){
+    var sc=catCorrect[cat],tot=catTotal[cat],pct=tot>0?Math.round((sc/tot)*100):0;
+    var bc=pct>=90?'bar-great':pct>=75?'bar-good':pct>=60?'bar-ok':'bar-low';
+    var card=document.createElement('div');card.className='sec-card';
+    card.innerHTML='<div class="sec-card-top"><div class="sec-card-name">'+categories[cat].label+'</div><div class="sec-card-score">'+sc+' / '+tot+'</div></div><div class="sec-card-pct">'+pct+'%</div><div class="sec-bar"><div class="sec-bar-fill '+bc+'" style="width:'+pct+'%"></div></div>';
+    container.appendChild(card);
+  });
+}
+
+function buildDetailedTable(){
+  var html='';
+  Object.keys(categories).forEach(function(cat){
+    var sc=catCorrect[cat],tot=catTotal[cat],pct=tot>0?Math.round((sc/tot)*100):0;
+    html+='<div class="results-section-head">'+categories[cat].label+' \u2014 '+sc+'/'+tot+' ('+pct+'%)</div>';
+    html+='<table class="results-table"><thead><tr><th>Question</th><th>Type</th><th>Result</th></tr></thead><tbody>';
+    categories[cat].ids.forEach(function(id){
+      var q=getQ(id);if(!q)return;
+      if(q.type==='table'||q.type==='truefalse'){
+        q.rows.forEach(function(row,rIdx){
+          var rk=q.id+'-'+rIdx,done=tableRowAnswered[rk],right=done&&answered[q.id]&&answered[q.id][rIdx];
+          html+='<tr><td>Q'+q.id+' row '+(rIdx+1)+'</td><td>Table</td><td class="'+(right?'tag-correct':'tag-wrong')+'">'+(right?'\u2705':'\u274c')+'</td></tr>';
+        });
+      } else if(q.type==='ms'){
+        var ans=answered[q.id];
+        var right=ans&&JSON.stringify((ans.chosen||[]).slice().sort().join(','))===JSON.stringify((ans.correct||[]).slice().sort().join(','));
+        html+='<tr><td>Q'+q.id+'</td><td>Multi-Select</td><td class="'+(right?'tag-correct':'tag-wrong')+'">'+(right?'\u2705':'\u274c')+'</td></tr>';
+      } else {
+        var ans2=answered[q.id],right2=ans2&&ans2.chosen===ans2.correct;
+        html+='<tr><td>Q'+q.id+'</td><td>Multiple Choice</td><td class="'+(right2?'tag-correct':'tag-wrong')+'">'+(right2?'\u2705':'\u274c')+'</td></tr>';
+      }
+    });
+    html+='</tbody></table>';
+  });
+  document.getElementById('detailedResults').innerHTML=html;
+}
+
+var FORM_ACTION='https://docs.google.com/forms/d/e/1FAIpQLSeu14gWeMvgYBXnsV3Ez7eUyDdc6eOKs5v-hAf0qDbH1MDlEw/formResponse';
+function submitToGoogleForm(name,score,pct){
+  var form=document.createElement('form');
+  form.method='POST';form.action=FORM_ACTION;form.target='hidden_iframe';form.style.display='none';
+  function ps(cat){var sc=catCorrect[cat],tot=catTotal[cat];return tot>0?Math.round((sc/tot)*100)+'% ('+sc+'/'+tot+')':'0%';}
+  var fields={'entry.2114871058':name,'entry.1025442899':score,'entry.478290490':pct+'%','entry.315330554':'SBAC Math Comprehensive Review','entry.1903704341':ps('fractions'),'entry.1806736646':ps('operations'),'entry.1933997948':ps('multdiv'),'entry.1748537608':ps('placevalue'),'entry.878774316':ps('geometry')};
+  Object.keys(fields).forEach(function(k){var inp=document.createElement('input');inp.type='hidden';inp.name=k;inp.value=fields[k];form.appendChild(inp);});
+  document.body.appendChild(form);form.submit();setTimeout(function(){document.body.removeChild(form);},3000);
+}
+function saveProgress(){
+  try{
+    var state={
+      name:studentName,
+      answered:JSON.stringify(answered),
+      tableRowAnswered:JSON.stringify(tableRowAnswered),
+      msSelections:JSON.stringify(msSelections),
+      totalCorrect:totalCorrect,
+      totalAnswered:totalAnswered,
+      catCorrect:JSON.stringify(catCorrect),
+      order:questions.map(function(q){return q.id;})
+    };
+    localStorage.setItem('sbacMathProgress_set3',JSON.stringify(state));
+    var btn=document.getElementById('pauseBtn');
+    if(btn){btn.textContent='\u2713 Saved!';setTimeout(function(){btn.textContent='\u23F8 Pause & Save';},1500);}
+  }catch(e){}
+}
+function resumeReview(){
+  try{
+    var raw=localStorage.getItem('sbacMathProgress_set3');
+    if(!raw)return;
+    var state=JSON.parse(raw);
+    studentName=state.name;
+    document.getElementById('nameScreen').classList.add('hidden');
+    document.getElementById('appShell').style.display='block';
+    // Restore order
+    var order=state.order||[];
+    if(order.length===questions.length){
+      var qMap={};questions.forEach(function(q){qMap[q.id]=q;});
+      var reordered=order.map(function(id){return qMap[id];}).filter(Boolean);
+      if(reordered.length===questions.length){questions.length=0;reordered.forEach(function(q){questions.push(q);});}
+    }
+    // Build quiz first
+    var box=document.getElementById('questionsBox');box.innerHTML='';
+    questions.forEach(function(q){box.appendChild(createCard(q));});
+    // Restore answers
+    var ans=JSON.parse(state.answered||'{}');
+    var tra=JSON.parse(state.tableRowAnswered||'{}');
+    var mss=JSON.parse(state.msSelections||'{}');
+    totalCorrect=state.totalCorrect||0;
+    totalAnswered=state.totalAnswered||0;
+    var cc=JSON.parse(state.catCorrect||'{}');
+    Object.keys(cc).forEach(function(k){catCorrect[k]=cc[k];});
+    // Replay all answers visually
+    Object.keys(ans).forEach(function(qId){
+      var a=ans[qId];var q=getQ(parseInt(qId));if(!q)return;
+      if(q.type==='mc'){
+        var ch=typeof a.chosen!=='undefined'?a.chosen:null;
+        var co=typeof a.correct!=='undefined'?a.correct:null;
+        if(ch===null)return;
+        answered[qId]=a;
+        for(var i=0;i<4;i++){var b=document.getElementById('cb-'+qId+'-'+i);if(!b)continue;b.disabled=true;if(i===co)b.classList.add('correct');else if(i===ch&&ch!==co)b.classList.add('wrong');}
+        var fb=document.getElementById('fb-'+qId);if(fb){fb.className='feedback show '+(ch===co?'correct':'wrong');fb.textContent=(ch===co?'\u2705 Correct!':'\u274C Not quite.');}
+      } else if(q.type==='ms'){
+        answered[qId]=a;
+        var cs=a.correct||[];var chosen=a.chosen||[];
+        for(var i=0;i<q.choices.length;i++){var b=document.getElementById('ms-'+qId+'-'+i);if(!b)continue;b.disabled=true;
+          if(cs.indexOf(i)!==-1&&chosen.indexOf(i)!==-1)b.classList.add('correct');
+          else if(cs.indexOf(i)!==-1&&chosen.indexOf(i)===-1)b.classList.add('missed');
+          else if(cs.indexOf(i)===-1&&chosen.indexOf(i)!==-1)b.classList.add('wrong');}
+        var sub=document.getElementById('ms-sub-'+qId);if(sub)sub.disabled=true;
+        var fb=document.getElementById('fb-'+qId);if(fb){fb.className='feedback show '+(JSON.stringify(cs.slice().sort())===JSON.stringify(chosen.slice().sort())?'correct':'wrong');fb.textContent=(JSON.stringify(cs.slice().sort())===JSON.stringify(chosen.slice().sort())?'\u2705 Correct!':'\u274C Not quite.');}
+      } else {
+        // table rows stored in answered as {0:bool,1:bool,...}
+        answered[qId]=a;
+      }
+    });
+    // Restore table row answers
+    Object.keys(tra).forEach(function(rowKey){
+      tableRowAnswered[rowKey]=tra[rowKey];
+      var parts=rowKey.split('-');var qId=parts[0];var rIdx=parseInt(parts[1]);
+      var q=getQ(parseInt(qId));if(!q)return;
+      var numCols=(q.colHeaders||['True','False']).length;
+      var correctAns=q.rows[rIdx]?q.rows[rIdx].correct:0;
+      var rowAns=answered[qId]?answered[qId][rIdx]:null;
+      for(var c=0;c<numCols;c++){var b=document.getElementById('tc-'+qId+'-'+rIdx+'-'+c);if(!b)continue;b.disabled=true;if(c===correctAns)b.classList.add('correct');}
+      var allDone=q.rows.every(function(_,ri){return tableRowAnswered[qId+'-'+ri];});
+      if(allDone){var fb=document.getElementById('fb-'+qId);if(fb){var allRight=Object.values(answered[qId]||{}).every(Boolean);fb.className='feedback show '+(allRight?'correct':'wrong');fb.textContent=(allRight?'\u2705 Correct!':'\u274C Not quite.');}}
+    });
+    // Restore ms selections UI
+    Object.keys(mss).forEach(function(key){
+      msSelections[key]=mss[key];
+      Object.keys(mss[key]).forEach(function(idx){
+        if(mss[key][idx]){var cb=document.getElementById('mscb-'+key+'-'+idx);if(cb)cb.textContent='\u2713';}
+      });
+    });
+    updateScore();
+  }catch(e){console.error('Resume error:',e); startReview();}
+}
+function checkResumeAvailable(){
+  try{
+    var raw=localStorage.getItem('sbacMathProgress_set3');
+    if(raw){var state=JSON.parse(raw);
+      if(state.name&&state.totalAnswered>0){
+        document.getElementById('resumeBtn').style.display='block';
+        document.getElementById('resumeBtn').textContent='\u25B6 Resume for '+state.name+' ('+state.totalAnswered+' answered)';
+      }
+    }
+  }catch(e){}
+}
+function restartAll(){
+  try{localStorage.removeItem('sbacMathProgress_set3');}catch(e){}
+  location.reload();
+}
+</script>
+</body>
+</html>
