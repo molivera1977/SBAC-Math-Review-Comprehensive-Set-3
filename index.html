@@ -160,6 +160,7 @@ main{max-width:900px;margin:0 auto;padding:20px 20px 60px;}
   <div class="header-inner">
     <div class="site-title">SBAC Math Review <span>&#x2013; Comprehensive Practice &#x2013; Set 3</span></div>
     <div class="score-badge" id="scoreBadge">Score: 0 / 0</div>
+    <div class="score-badge" id="timerDisplay" style="background:#1e3a6e;border-color:#60a5fa55;">&#x23F1; 0:00</div>
     <button id="pauseBtn" onclick="saveProgress()" style="background:#d97706;color:white;border:none;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:7px 16px;border-radius:8px;cursor:pointer;">&#x23F8; Pause &amp; Save</button>
   </div>
   <div class="tts-bar">
@@ -437,6 +438,38 @@ const categories = {
 };
 
 let totalCorrect=0,totalAnswered=0;
+var timerSeconds=0,timerInterval=null,timerRunning=false;
+
+function startTimer(){
+  if(timerRunning) return;
+  timerRunning=true;
+  timerInterval=setInterval(function(){
+    timerSeconds++;
+    updateTimerDisplay();
+    // Auto-save time to localStorage every 10 seconds
+    if(timerSeconds%10===0) saveProgress();
+  },1000);
+}
+function pauseTimer(){
+  if(!timerRunning) return;
+  timerRunning=false;
+  clearInterval(timerInterval);
+  timerInterval=null;
+}
+function updateTimerDisplay(){
+  var m=Math.floor(timerSeconds/60);
+  var s=timerSeconds%60;
+  var display=m+':'+(s<10?'0':'')+s;
+  var el=document.getElementById('timerDisplay');
+  if(el) el.textContent='\u23f1 '+display;
+}
+function formatTime(secs){
+  var m=Math.floor(secs/60);
+  var s=secs%60;
+  if(m===0) return s+' seconds';
+  if(s===0) return m+' minute'+(m===1?'':'s');
+  return m+' minute'+(m===1?'':'s')+' '+s+' second'+(s===1?'':'s');
+}
 const answered={},tableRowAnswered={},msSelections={};
 let studentName='';
 let totalQuestions=0;
@@ -459,7 +492,7 @@ function startReview(){
   studentName=val;
   document.getElementById('nameScreen').classList.add('hidden');
   document.getElementById('appShell').style.display='block';
-  buildQuiz();updateScore();
+  buildQuiz();updateScore();startTimer();
 }
 var ttsActive=false;
 function setTtsStatus(msg){var el=document.getElementById('ttsStatus');if(el)el.textContent=msg;}
@@ -630,7 +663,7 @@ function updateScore(){
   document.getElementById('progressFill').style.width=(totalQuestions>0?(totalAnswered/totalQuestions)*100:0)+'%';
 }
 
-function checkFinished(){
+function checkFinished(){pauseTimer();
   // Count unanswered questions
   var unanswered=[];
   questions.forEach(function(q){
@@ -660,6 +693,7 @@ function checkFinished(){
   document.getElementById('finalScore').textContent=totalCorrect+' / '+totalQuestions;
   document.getElementById('finalPct').textContent=pct+'%';
   document.getElementById('finalCount').textContent='All '+totalQuestions+' questions completed';
+  document.getElementById('finalCount').textContent='All '+totalQuestions+' questions completed  \u00b7  Time: '+formatTime(timerSeconds);
   var msg=pct>=90?'\u2b50 Outstanding! You are a math superstar!':pct>=75?'&#x1F389; Great job! Strong math skills!':pct>=60?'&#x1F44D; Good effort! Keep practicing!':'&#x1F4DA; Keep reviewing \u2014 you\u2019ve got this!';
   document.getElementById('finalMsg').innerHTML=msg;
   buildSectionCards();buildDetailedTable();
@@ -716,10 +750,11 @@ function submitToGoogleForm(name,score,pct){
   Object.keys(fields).forEach(function(k){var inp=document.createElement('input');inp.type='hidden';inp.name=k;inp.value=fields[k];form.appendChild(inp);});
   document.body.appendChild(form);form.submit();setTimeout(function(){document.body.removeChild(form);},3000);
 }
-function saveProgress(){
+function saveProgress(){pauseTimer();
   try{
     var state={
       name:studentName,
+      timerSeconds:timerSeconds,
       answered:JSON.stringify(answered),
       tableRowAnswered:JSON.stringify(tableRowAnswered),
       msSelections:JSON.stringify(msSelections),
@@ -729,6 +764,7 @@ function saveProgress(){
       order:questions.map(function(q){return q.id;})
     };
     localStorage.setItem('sbacMathProgress_set3',JSON.stringify(state));
+    setTimeout(function(){startTimer();},100);
     var btn=document.getElementById('pauseBtn');
     if(btn){btn.textContent='\u2713 Saved!';setTimeout(function(){btn.textContent='\u23F8 Pause & Save';},1500);}
   }catch(e){}
@@ -802,7 +838,7 @@ function resumeReview(){
         if(mss[key][idx]){var cb=document.getElementById('mscb-'+key+'-'+idx);if(cb)cb.textContent='\u2713';}
       });
     });
-    updateScore();
+    timerSeconds=state.timerSeconds||0;updateTimerDisplay();updateScore();startTimer();
   }catch(e){console.error('Resume error:',e); startReview();}
 }
 function checkResumeAvailable(){
